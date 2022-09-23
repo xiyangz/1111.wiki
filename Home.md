@@ -47,10 +47,12 @@ def sum_main(a, b):
             break
         a_dot_front_list.append(ord(a[i]) - ord('0'))
     a_dot_front_list.reverse()  # 倒置
-    for i in range(len(a)-1, -1, -1):
-        if a[i] == '.':
-            break
-        a_dot_behind_list.append(ord(a[i]) - ord('0'))
+    if '.' in a:
+        for i in range(len(a)-1, -1, -1):
+            if a[i] == '.':
+                break
+            a_dot_behind_list.append(ord(a[i]) - ord('0'))
+
     b_dot_front_list = []  # 小数点前的数
     b_dot_behind_list = []  # 小数点后的数
     for i in range(len(b)):
@@ -58,10 +60,11 @@ def sum_main(a, b):
             break
         b_dot_front_list.append(ord(b[i]) - ord('0'))
     b_dot_front_list.reverse()  # 倒置
-    for i in range(len(b) - 1, -1, -1):
-        if b[i] == '.':
-            break
-        b_dot_behind_list.append(ord(b[i]) - ord('0'))
+    if '.' in b:
+        for i in range(len(b) - 1, -1, -1):
+            if b[i] == '.':
+                break
+            b_dot_behind_list.append(ord(b[i]) - ord('0'))
 
     if len(a_dot_behind_list) != 0 or len(b_dot_behind_list) != 0:
         dot_behind_rlt, need_pre_1 = sum_sub(a_dot_behind_list, b_dot_behind_list, True, False)
@@ -83,6 +86,7 @@ def sum_main(a, b):
     return rlt
 
 
-sum_main('999.33', '0.801')
+sum_main('123', '1')
+
 
 ```
