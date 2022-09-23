@@ -1,3 +1,4 @@
+```python
 def sum_sub(a_list, b_list, last_pre_1_rlt, need_pre_1):
     if len(a_list) > len(b_list):
         for _ in range(len(a_list) - len(b_list)):
@@ -83,3 +84,5 @@ def sum_main(a, b):
 
 
 sum_main('999.33', '0.801')
+
+```
